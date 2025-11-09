@@ -1,0 +1,18 @@
+[
+    {
+        "id": 1,
+        "title": "Sakit Güc (audio)",
+        "author": "Susan Cain",
+        "rating": 4.5,
+        "tone": "from-indigo-300 to-indigo-700",
+        "audioUrl": "/audios/ixlas.mp3"
+    },
+    {
+        "id": 2,
+        "title": "Cinayət və Cəza (audio)",
+        "author": "Fyodor Dostoyevski",
+        "rating": 4.6,
+        "tone": "from-purple-300 to-purple-700",
+        "audioUrl": "/audios/fatiha.mp3"
+    }
+]

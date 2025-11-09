@@ -1,0 +1,36 @@
+[
+    {
+        "id": 1,
+        "title": "Sakit Güc",
+        "author": "Susan Cain",
+        "rating": 4.5,
+        "tone": "from-indigo-300 to-indigo-700",
+        "pdfUrl": "/pdfs/examplee.pdf"
+    },
+    {
+        "id": 2,
+        "title": "Cinayət və Cəza",
+        "author": "Fyodor Dostoyevski",
+        "rating": 4.6,
+        "tone": "from-purple-300 to-purple-700",
+        "pdfUrl": "/pdfs/examplee.pdf"
+    },
+    {
+        "id": 3,
+        "title": "Uşaq Aləmi",
+        "author": "N/A",
+        "rating": 4.5,
+        "tone": "from-blue-400 to-blue-700",
+        "slug": "usag-alemi",
+        "pdfUrl": "/pdfs/examplee.pdf"
+    },
+    {
+        "id": 4,
+        "title": "Macəra Yolçusu",
+        "author": "N/A",
+        "rating": 4.4,
+        "tone": "from-green-400 to-emerald-700",
+        "slug": "macera-yolcusu",
+        "pdfUrl": "/pdfs/examplee.pdf"
+    }
+]

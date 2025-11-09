@@ -1,0 +1,110 @@
+<!-- Kitabım · 3D-look K + open-book emblem (vector SVG, transparent) -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <!-- Brand gradient: indigo → fuchsia -->
+    <linearGradient id="brand" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4F46E5"/>
+      <stop offset="1" stop-color="#C026D3"/>
+    </linearGradient>
+
+    <!-- Metallic K gradient (gives 3D-ish depth) -->
+    <linearGradient id="kMetal" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0"   stop-color="#eef2ff"/>
+      <stop offset="0.5" stop-color="#c7d2fe"/>
+      <stop offset="1"   stop-color="#e9d5ff"/>
+    </linearGradient>
+
+    <!-- Deep violet plate (inner background) -->
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1e1b4b"/>
+      <stop offset="1" stop-color="#2e1065"/>
+    </linearGradient>
+
+    <!-- Subtle outer glow for premium feel -->
+    <filter id="outerGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Soft inner shadow for the plate -->
+    <filter id="inset" x="-50%" y="-50%" width="200%" height="200%">
+      <feOffset dx="0" dy="0"/>
+      <feGaussianBlur stdDeviation="3" result="b"/>
+      <feComposite in="b" in2="SourceAlpha" operator="arithmetic" k2="-1" k3="1" result="inset"/>
+      <feColorMatrix in="inset" type="matrix"
+        values="0 0 0 0 0
+                0 0 0 0 0
+                0 0 0 0 0
+                0 0 0 0.25 0"/>
+      <feMerge>
+        <feMergeNode/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Shine sweep on K (optional, used via mask) -->
+    <linearGradient id="shine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="white" stop-opacity="0"/>
+      <stop offset="0.45" stop-color="white" stop-opacity="0.5"/>
+      <stop offset="0.55" stop-color="white" stop-opacity="0.0"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="shineMask">
+      <rect x="0" y="0" width="256" height="256" fill="url(#shine)"/>
+    </mask>
+  </defs>
+
+  <!-- Outer gradient ring -->
+  <circle cx="128" cy="128" r="112" fill="none" stroke="url(#brand)" stroke-width="10" filter="url(#outerGlow)"/>
+
+  <!-- Inner rounded plate -->
+  <rect x="52" y="52" width="152" height="152" rx="28" fill="url(#plate)" filter="url(#inset)"/>
+
+  <!-- Open book behind K (left & right pages) -->
+  <g opacity="0.95">
+    <!-- Left page -->
+    <path d="M76 98h48c10 0 18 8 18 18v36c0 10-8 18-18 18H76v-72Z"
+          fill="#312e81"/>
+    <!-- Right page -->
+    <path d="M180 98h-48c-10 0-18 8-18 18v36c0 10 8 18 18 18h48v-72Z"
+          fill="#4c1d95"/>
+    <!-- Spine highlight -->
+    <rect x="126.5" y="94" width="3" height="80" fill="#ffffff" opacity="0.6"/>
+  </g>
+
+  <!-- 3D-look K letter -->
+  <!-- K is built from simple polygons for font-independence -->
+  <g transform="translate(0,2)">
+    <!-- Slight shadow under K -->
+    <path d="M100 86h20v30l26-30h22l-30 35 34 41h-23l-29-34v34h-20V86Z"
+          fill="#111827" opacity="0.38"/>
+
+    <!-- Main K -->
+    <path d="M98 84h20v30l26-30h22l-30 35 34 41h-23l-29-34v34h-20V84Z"
+          fill="url(#kMetal)"/>
+
+    <!-- K edge accent (gives chamfer/metal edge feel) -->
+    <path d="M118 114v-30h-20v20l20 10Z"
+          fill="#ffffff" opacity="0.25"/>
+    <path d="M172 89h-22l-26 30 7 8 41-38Z"
+          fill="#ffffff" opacity="0.12"/>
+  </g>
+
+  <!-- Small bookmark tab on top center -->
+  <path d="M124 72h8v14l-4-2-4 2V72Z" fill="url(#brand)"/>
+
+  <!-- Gentle sparkles (premium touch) -->
+  <g opacity="0.8">
+    <path d="M190 82l1.6 3.6 3.6 1.6-3.6 1.6L190 93.2 188.4 88.8 184.8 87.2 188.4 85.6Z" fill="url(#brand)"/>
+    <circle cx="76" cy="76" r="2.2" fill="url(#brand)"/>
+  </g>
+
+  <!-- Optional shine across K (subtle) -->
+  <g mask="url(#shineMask)" opacity="0.6">
+    <path d="M98 84h20v30l26-30h22l-30 35 34 41h-23l-29-34v34h-20V84Z"
+          fill="white"/>
+  </g>
+</svg>
